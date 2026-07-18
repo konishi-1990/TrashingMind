@@ -35,7 +35,9 @@
 - `user_settings`：`ask_emotion`, `sound_enabled`, `voice_enabled`, `effect_level`, `total_destroyed`。
 - PostgreSQL 注意：`tinyint` は使わず `smallint`。Laravel の `enum()` は varchar+CHECK になる。
 
-## API（概要・`/api`、Sanctum）
+## API（概要・`/api`、Sanctum Bearer トークン）
+- 認証は **Bearer トークン**（`createToken` 発行、`Authorization: Bearer <token>`）。
+- 一般ユーザーの**自己登録は無し**（アカウントは管理者が `POST /admin/users` で作成）。
 - 共通：`POST /auth/login`, `POST /auth/logout`, `GET /me`
 - user：`POST /trash-entries`, `PATCH /trash-entries/{id}`, `GET|PATCH /settings`
 - admin：`GET|POST /admin/users`, `PATCH /admin/users/{id}`, `GET /admin/trash-entries`, `GET /admin/trash-entries/{id}`, `GET /admin/stats/summary`
@@ -46,8 +48,11 @@
 - `docs/architecture.md` … アーキテクチャ（Mermaid: 全体像・Docker構成・シーケンス）
 - `docs/model.md` … モデル（Mermaid: ER図・状態遷移、Eloquent定義）
 - `docs/disp.md` … 画面設計（ログイン→ロール分岐、一般/管理者の各画面）
+- `docs/plan.md` … 実装プラン（TDD・フェーズ構成・テスト戦略）
 
 ## 規約・作業方針
+- **TDD で実装する**（Red→Green→Refactor）。バック=Pest、フロント=Vitest+RTL、E2E=Playwright。テストDBは本番同等の PostgreSQL。詳細は `docs/plan.md`。
+- 物理演算/描画（Matter.js/Canvas）は単体テストせず、ドメインロジックを分離してテストする。
 - ドキュメントは全て `docs/` に置く。図は可能な範囲で **Mermaid** を使う（ツリー構成図は通常のコードブロック）。
 - センシティブ情報（メンタルヘルス）を扱う。参照制限・透明性・暗号化・監査ログ（拡張）を常に意識する。
 - 破壊はあくまで**画面上の演出**。DBの記録は消さない。

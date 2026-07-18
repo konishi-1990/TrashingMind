@@ -38,6 +38,7 @@
 | [docs/architecture.md](docs/architecture.md) | アーキテクチャ（全体像・Docker構成・シーケンス図） |
 | [docs/model.md](docs/model.md) | モデル（ER図・状態遷移図・Eloquent定義） |
 | [docs/disp.md](docs/disp.md) | 画面設計（ログイン→ロール分岐、一般／管理者の各画面） |
+| [docs/plan.md](docs/plan.md) | 実装プラン（TDD・フェーズ構成・テスト戦略） |
 
 プロジェクトの共有コンテキストは [CLAUDE.md](CLAUDE.md) を参照。
 

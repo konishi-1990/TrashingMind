@@ -35,7 +35,7 @@ flowchart LR
 | 分類 | 技術 | 理由 |
 |------|------|------|
 | フレームワーク | **Laravel 11**（PHP 8.3） | 要望採用。認証・ORM・バリデーションが充実 |
-| 認証 | **Laravel Sanctum** | SPA向けトークン／クッキー認証 |
+| 認証 | **Laravel Sanctum（Bearer トークン）** | `createToken` で発行し `Authorization: Bearer` で送る |
 | ORM | Eloquent | モデル定義・リレーション・マイグレーション |
 | DB | **PostgreSQL 16** | Laravel対応。堅牢・拡張性が高く、将来の分析／JSON活用にも強い |
 | API | RESTful JSON API | フロントとの疎結合 |
@@ -98,7 +98,7 @@ flowchart LR
 
 ## 5. API 設計（概要）
 
-Base: `/api`　認証: Laravel Sanctum　認可: ロール（admin/user）で分岐
+Base: `/api`　認証: Laravel Sanctum（Bearer トークン）　認可: ロール（admin/user）で分岐
 
 | メソッド | パス | 説明 | 権限 |
 |----------|------|------|------|
